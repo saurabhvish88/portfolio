@@ -325,6 +325,19 @@ body {
     transform: translateY(-2px);
 }
 
+.btn-resume {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-light);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.btn-resume:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: var(--accent-blue);
+    transform: translateY(-2px);
+}
+
 .scroll-indicator {
     position: absolute;
     bottom: 30px;
@@ -964,6 +977,72 @@ section {
 
 .contact-item p {
     color: rgba(255, 255, 255, 0.8);
+}
+
+.resume-download-section {
+    margin-top: 3rem;
+    display: flex;
+    justify-content: center;
+}
+
+.resume-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 3rem;
+    text-align: center;
+    max-width: 500px;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.resume-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.resume-card i {
+    font-size: 4rem;
+    color: var(--accent-blue);
+    margin-bottom: 1.5rem;
+    animation: bounce 2s infinite;
+}
+
+.resume-card h3 {
+    font-size: 1.8rem;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+}
+
+.resume-card p {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.btn-resume-large {
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    background: var(--gradient-1);
+    color: white;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 102, 255, 0.4);
+}
+
+.btn-resume-large:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(0, 102, 255, 0.6);
+}
+
+.btn-resume-large i {
+    font-size: 1.2rem;
+    animation: none;
 }
 
 /* Footer */
