@@ -24,12 +24,15 @@ body {
     color: var(--text-dark);
     background-color: var(--bg-light);
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 .container {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 20px;
+    width: 100%;
 }
 
 /* Navigation */
@@ -108,6 +111,8 @@ body {
     flex-direction: column;
     cursor: pointer;
     gap: 5px;
+    z-index: 1001;
+    padding: 5px;
 }
 
 .hamburger span {
@@ -116,6 +121,19 @@ body {
     background: var(--text-light);
     transition: all 0.3s ease;
     border-radius: 3px;
+    display: block;
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(8px, 8px);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
 }
 
 /* Hero Section */
@@ -1060,7 +1078,25 @@ section {
 }
 
 /* Responsive Design */
+@media (max-width: 992px) {
+    .hero-stats {
+        gap: 2rem;
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .details-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+}
+
 @media (max-width: 768px) {
+    .container {
+        padding: 0 15px;
+    }
+
     .nav-menu {
         position: fixed;
         left: -100%;
@@ -1078,6 +1114,10 @@ section {
         left: 0;
     }
 
+    .nav-menu li {
+        margin: 0.5rem 0;
+    }
+
     .hamburger {
         display: flex;
     }
@@ -1092,10 +1132,73 @@ section {
 
     .hero-description {
         font-size: 1rem;
+        padding: 0 1rem;
+    }
+
+    .hero-stats {
+        gap: 1.5rem;
+        margin: 2rem auto;
+    }
+
+    .stat-item {
+        padding: 1rem 1.5rem;
+        min-width: 100px;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+    }
+
+    .stat-label {
+        font-size: 0.8rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        padding: 0 1rem;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+        max-width: 280px;
+        text-align: center;
     }
 
     .section-title {
         font-size: 2rem;
+    }
+
+    .objective {
+        padding: 1.5rem;
+        font-size: 1rem;
+        text-align: left;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .detail-item {
+        padding: 1.2rem;
+    }
+
+    .detail-item i {
+        font-size: 1.5rem;
+        width: 40px;
+        height: 40px;
+    }
+
+    .education-item {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.2rem;
+    }
+
+    .education-item i {
+        margin-bottom: 1rem;
     }
 
     .timeline::before {
@@ -1113,25 +1216,221 @@ section {
 
     .timeline-content {
         width: 100%;
+        padding: 1.5rem;
+    }
+
+    .responsibilities-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .responsibility-card {
+        padding: 1.5rem;
     }
 
     .projects-grid {
         grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .project-card {
+        padding: 1.5rem;
+    }
+
+    .project-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+    }
+
+    .project-card h3 {
+        font-size: 1.3rem;
+    }
+
+    .project-description {
+        font-size: 0.95rem;
+    }
+
+    .projects-intro {
+        font-size: 1rem;
+        padding: 0 1rem;
+        margin-bottom: 2rem;
     }
 
     .skills-grid {
         grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .skill-category {
+        padding: 1.5rem;
+    }
+
+    .contact-info {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .contact-item {
+        padding: 1.5rem;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .contact-item i {
+        margin-bottom: 1rem;
+    }
+
+    .resume-card {
+        padding: 2rem 1.5rem;
+        margin: 0 1rem;
+    }
+
+    .resume-card i {
+        font-size: 3rem;
+    }
+
+    .resume-card h3 {
+        font-size: 1.5rem;
+    }
+
+    .btn-resume-large {
+        padding: 0.9rem 2rem;
+        font-size: 1rem;
+        width: 100%;
+        justify-content: center;
+    }
+
+    section {
+        padding: 60px 0;
     }
 }
 
 @media (max-width: 480px) {
+    .container {
+        padding: 0 10px;
+    }
+
+    .nav-brand {
+        font-size: 1.5rem;
+    }
+
     .hero-title {
-        font-size: 2rem;
+        font-size: 1.8rem;
+        line-height: 1.2;
+    }
+
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+
+    .hero-description {
+        font-size: 0.9rem;
+    }
+
+    .hero-stats {
+        gap: 1rem;
+        flex-direction: column;
+    }
+
+    .stat-item {
+        width: 100%;
+        max-width: 200px;
+    }
+
+    .stat-number {
+        font-size: 1.8rem;
+    }
+
+    .stat-label {
+        font-size: 0.75rem;
     }
 
     .btn {
         padding: 10px 20px;
         font-size: 0.9rem;
+    }
+
+    .section-title {
+        font-size: 1.7rem;
+    }
+
+    .subsection-title {
+        font-size: 1.4rem;
+    }
+
+    .objective {
+        padding: 1rem;
+        font-size: 0.95rem;
+    }
+
+    .detail-item {
+        padding: 1rem;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .detail-value {
+        font-size: 1rem;
+    }
+
+    .timeline-content {
+        padding: 1.2rem;
+    }
+
+    .timeline-content h3 {
+        font-size: 1.2rem;
+    }
+
+    .timeline-content h4 {
+        font-size: 1rem;
+    }
+
+    .project-card {
+        padding: 1.2rem;
+    }
+
+    .project-card h3 {
+        font-size: 1.2rem;
+    }
+
+    .project-type {
+        font-size: 0.85rem;
+    }
+
+    .project-description {
+        font-size: 0.9rem;
+    }
+
+    .project-link {
+        padding: 0.7rem 1.2rem;
+        font-size: 0.9rem;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .contact-item {
+        padding: 1.2rem;
+    }
+
+    .resume-card {
+        padding: 1.5rem 1rem;
+    }
+
+    .resume-card i {
+        font-size: 2.5rem;
+    }
+
+    .resume-card h3 {
+        font-size: 1.3rem;
+    }
+
+    .resume-card p {
+        font-size: 0.9rem;
+    }
+
+    section {
+        padding: 50px 0;
     }
 }
 
